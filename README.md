@@ -1,45 +1,47 @@
 # llm-learning
 
-Learning how LLMs work (math basics to a tiny GPT on a book) and how to build production AI features on top of them, aiming at an Applied AI / LLM Engineer role.
+Moving from backend developer to AI engineer: building production AI features on existing LLMs, and understanding how LLMs work inside. Learned from hand-picked videos and articles, practised in this repo.
 
-- [ROADMAP.md](ROADMAP.md): the 4-month plan, Part A (the LearnHarness map of LLM internals) and Part B (the applied AI engineer track)
-- [PROGRESS.md](PROGRESS.md): every concept, how it's practised (Quiz / Problem / BUILD / project) and its status
+- [ROADMAP.md](ROADMAP.md): the 16-week plan with links to every video and article, what to practise, and how each part is used in the projects and at work
+- [PROGRESS.md](PROGRESS.md): every module, how it's practised (Watch/read / Problem / BUILD / project) and its status
 - [CLAUDE.md](CLAUDE.md): context Claude Code loads automatically when opened in this folder
 - `problems/`, `builds/`, `projects/`: practice code (small problems, Part A BUILDs, Part B projects); `data/`: shared inputs
-- `notes/`: LearnHarness exports (`notes/llms.md` is the main session). Never edit these by hand.
+- `notes/`: LearnHarness exports, if you use it for quizzes (`notes/llms.md`). Never edit these by hand.
 - `scripts/`: the auto-sync job
 - [SETUP-OTHER-LAPTOP.md](SETUP-OTHER-LAPTOP.md): instructions to give Claude on another laptop
 
 ## Daily routine
 ```
-LearnHarness lesson ──► export to notes/ ──► Claude Code practice ──► "Update progress and push."
-  (concept + quiz)       (auto-synced)        (problem / BUILD / project)
+ROADMAP.md (this week) ──► watch / read ──► Claude Code practice ──► "Update progress and push."
+                            the links        (problem / BUILD / project)
 ```
 
-1. **Learn** a concept in LearnHarness and answer its quiz.
-2. **Check the practice type** for that concept in [PROGRESS.md](PROGRESS.md):
-   - *Quiz*: nothing to build. Go on to the next lesson.
-   - *Problem*, *BUILD*, *P1* or *P2*: go to step 3.
-3. **Export** the session (see [Exporting from LearnHarness](#exporting-from-learnharness)). Claude Code only knows what you just learned through this file.
-4. **Open Claude Code in the repo**, either in the desktop app (pick the `~/llm-learning` folder) or in a terminal:
+1. **Open [ROADMAP.md](ROADMAP.md)** at this week's module and work through its topics in order (videos ▶️, articles 📄). Each topic says how important it is (🔴 Must, 🟡 Should, ⚪ Optional) and what to focus on.
+2. **Check the practice** for what you just learned in [PROGRESS.md](PROGRESS.md):
+   - *Watch/read*: nothing to build. Go on to the next resource.
+   - *Problem*, *BUILD* or a project step (*P0*–*P3*): go to step 3.
+3. **Open Claude Code in the repo**, either in the desktop app (pick the `~/llm-learning` folder) or in a terminal:
    ```bash
    cd ~/llm-learning && claude
    ```
    Don't use a Claude Code session opened in another project; it won't load this repo's `CLAUDE.md`.
-5. **Practise:** say `Let's practise what I just learned.` Claude writes only the task (`README.md` in the problem's folder). **You type all the code yourself.** When you ask for help, Claude reads your code and answers in chat; it never edits your files.
-6. **Finish:** say `Update progress and push.` Claude updates `PROGRESS.md` and commits and pushes your code as it is. (Only `notes/` syncs by itself; practice code doesn't.)
+4. **Practise:** say `I finished <resource>. Let's practise.` Claude writes only the task (`README.md` in the problem's folder). **You type all the code yourself.** When you ask for help, Claude reads your code and answers in chat; it never edits your files.
+5. **Finish:** say `Update progress and push.` Claude updates `PROGRESS.md` and commits and pushes your code as it is. (Practice code doesn't sync by itself.)
 
 ### What to say in Claude Code
 | When | Say |
 |---|---|
-| After a LearnHarness lesson (export first) | `Let's practise what I just learned.` |
+| After a video or article | `I finished <resource>. Let's practise.` |
+| A concept from a video is unclear | `Explain <concept> from <video>.` |
 | Unsure what's next | `Where am I and what's next?` |
-| Starting a BUILD or a project step | `Start the line-fit BUILD.` / `Next step of P1.` |
+| Starting a BUILD or a project step | `Start the line-fit BUILD.` / `Next step of P0.` |
 | Stuck on a problem | `Give me a hint.` / `Review my code in problems/derivatives.` |
 | Want the full answer | `Show me the solution.` (shown in chat, never written into your files) |
 | Done for the day | `Update progress and push.` |
 
-## Exporting from LearnHarness
+## Exporting from LearnHarness (optional)
+Only if you also use LearnHarness for quizzes.
+
 1. Use LearnHarness's export for the LLMs session.
 2. Save it into **Desktop → llm-learning → notes** with the name `llms.md` (LearnHarness's default name; `LLMs.md` is the same file to macOS).
 3. If asked, choose **Replace**. Don't keep both: a second file like `llms (1).md` is not an overwrite.
@@ -53,21 +55,16 @@ LearnHarness lesson ──► export to notes/ ──► Claude Code practice �
 
 ## Switching laptops
 **On the laptop you're leaving**
-1. Export from LearnHarness (steps above) and wait for "Notes saved to GitHub".
-2. If you practised in Claude Code, make sure you said `Update progress and push.`
+1. In Claude Code, say `Update progress and push.` so your code and `PROGRESS.md` are on GitHub.
+2. If you used LearnHarness, export it (steps above) and wait for "Notes saved to GitHub".
 
 **On the laptop you're moving to**
 1. Get the latest files. The sync job pulls within 5 minutes; to get them now:
    ```bash
    git -C ~/llm-learning pull
    ```
-2. Copy the resume prompt:
-   ```bash
-   pbcopy < ~/llm-learning/RESUME-PROMPT.txt
-   ```
-3. In LearnHarness, start a session, **attach `notes/llms.md`** and paste the prompt. Always attach the file; without it LearnHarness has nothing to resume from.
-4. Check its first reply: a word-for-word replay of earlier lessons, a 3-line recap and a check question, with the map from `ROADMAP.md`. If it summarised instead, reply `you summarised, reproduce it word for word`.
-5. For practice, open Claude Code in `~/llm-learning` there and say `Where am I and what's next?`
+2. Open Claude Code in `~/llm-learning` and say `Where am I and what's next?`
+3. Only if you use LearnHarness: copy the resume prompt with `pbcopy < ~/llm-learning/RESUME-PROMPT.txt`, start a session, **attach `notes/llms.md`** and paste it.
 
 New laptop with no repo yet: follow [SETUP-OTHER-LAPTOP.md](SETUP-OTHER-LAPTOP.md).
 
